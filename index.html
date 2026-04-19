@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>FF Sense AI Pro</title>
+
+<style>
+body{
+  font-family: system-ui;
+  background:#0a0a0f;
+  color:white;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:500px;
+  background:#151520;
+  padding:20px;
+  border-radius:30px;
+  box-shadow:0 0 25px #000;
+}
+
+h1{
+  text-align:center;
+  color:#ff6b00;
+}
+
+select,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:12px;
+  border:none;
+}
+
+button{
+  background:#ff3d00;
+  color:white;
+  font-weight:bold;
+}
+
+.card{
+  margin-top:15px;
+  background:#0c0c12;
+  padding:15px;
+  border-radius:15px;
+  white-space:pre-line;
+  font-family:monospace;
+}
+
+.small{
+  opacity:0.7;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎯 FF Sense AI Pro</h1>
+
+<p class="small">Escolhe teu estilo e celular</p>
+
+<select id="brand">
+  <option value="">Marca do celular</option>
+  <option value="samsung">Samsung</option>
+  <option value="xiaomi">Xiaomi</option>
+  <option value="iphone">iPhone</option>
+  <option value="infinix">Infinix</option>
+  <option value="tecno">Tecno</option>
+  <option value="outro">Outro</option>
+</select>
+
+<select id="style">
+  <option value="">Estilo de jogo</option>
+  <option value="precisao">🎯 Precisão (HS)</option>
+  <option value="rush">🔫 Rush (rápido)</option>
+  <option value="equilibrado">⚖️ Equilibrado</option>
+</select>
+
+<button onclick="gerar()">Gerar IA Sensibilidade</button>
+
+<div class="card" id="out">Resultado aparece aqui...</div>
+
+<button onclick="copiar()">Copiar</button>
+
+</div>
+
+<script>
+
+let finalText="";
+
+function gerar(){
+
+let b=document.getElementById("brand").value;
+let s=document.getElementById("style").value;
+let out=document.getElementById("out");
+
+if(!b || !s){
+out.innerText="Escolhe marca e estilo!";
+return;
+}
+
+// base configs
+let base={
+geral:90,
+red:85,
+x2:80,
+x4:70,
+awm:60,
+dpi:500
+};
+
+// ajustes por estilo (IA simples)
+if(s==="precisao"){
+base.geral-=5;
+base.red+=5;
+base.x2+=5;
+base.dpi-=50;
+}
+
+if(s==="rush"){
+base.geral+=10;
+base.red+=8;
+base.x2+=5;
+base.x4+=5;
+base.dpi+=80;
+}
+
+if(s==="equilibrado"){
+base.geral+=0;
+base.red+=2;
+}
+
+// ajuste por celular
+if(b==="xiaomi"){
+base.geral+=5;
+base.red+=5;
+base.dpi=720;
+}
+
+if(b==="iphone"){
+base.geral-=5;
+base.dpi=450;
+}
+
+if(b==="infinix"||b==="tecno"){
+base.geral-=8;
+base.dpi=400;
+}
+
+// texto final IA
+finalText=
+`🎯 FF SENSE AI PRO
+
+📌 Sensibilidade:
+Geral: ${base.geral}
+Red Dot: ${base.red}
+2x: ${base.x2}
+4x: ${base.x4}
+AWM: ${base.awm}
+
+📱 DPI: ${base.dpi}
+
+🧠 Modo: ${s}
+
+💡 Dica IA:
+Treina 5 minutos no modo treino para melhorar headshots`;
+
+out.innerText=finalText;
+
+}
+
+function copiar(){
+navigator.clipboard.writeText(finalText);
+alert("Copiado!");
+}
+
+</script>
+
+</body>
+</html>
